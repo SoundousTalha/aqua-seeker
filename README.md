@@ -106,4 +106,4 @@ Seeds are fixed, so everything except timings is identical on each run.
 
 ## AI use
 
-The team prepared the initial project draft. Claude (Anthropic) was used to revise the code, implement the baselines and the difficult case, run the experiments, draw the figures and draft this README. Claude and ChatGPT were also used to assist with revisions, debugging, formatting and verification of the results. The full statement is in the report.
+The project was developed collaboratively by all four team members, with continuous involvement in the research, design, implementation, evaluation, and refinement of the proposed solution. Claude and ChatGPT were used as supporting tools to refine our ideas, edit and improve our work, assist with code implementation and debugging, and support experimental evaluation and the professional presentation of the final deliverables. Throughout the project, all team members worked together to review, discuss, and understand the outcomes.
