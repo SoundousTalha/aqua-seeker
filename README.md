@@ -107,3 +107,4 @@ Seeds are fixed, so everything except timings is identical on each run.
 ## AI use
 
 The project was developed collaboratively by all four team members, with continuous involvement in the research, design, implementation, evaluation, and refinement of the proposed solution. Claude and ChatGPT were used as supporting tools to refine our ideas, edit and improve our work, assist with code implementation and debugging, and support experimental evaluation and the professional presentation of the final deliverables. Throughout the project, all team members worked together to review, discuss, and understand the outcomes.
+- Video: https://youtu.be/d2tm_2wX59E
