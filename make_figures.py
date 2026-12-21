@@ -23,8 +23,8 @@ plt.rcParams.update({"font.family": FONT,
                      "axes.labelcolor": "#1E293B", "xtick.color": "#475569",
                      "ytick.color": "#475569", "pdf.fonttype": 42})
 # method: (label, colour, marker, line style); same everywhere
-STYLE = {"aqua": ("AQUA-SEEKER", "#6D28D9", "o", "-"),
-         "eig_only": ("EIG-only", "#0E9384", "s", "-"),
+STYLE = {"aqua": ("AQUA-SEEKER", "#0369A1", "o", "-"),
+         "eig_only": ("EIG-only", "#B45309", "s", "-"),
          "random": ("Random", "#64748B", "^", "--"),
          "fixed_grid": ("Fixed grid", "#64748B", "D", ":"),
          "no_test": ("No testing", "#A3AEBD", "v", "-.")}
@@ -79,9 +79,9 @@ def replay(mismatch):
     """Runs the demo and recomputes the belief after each logged reading."""
     sc, log = aq.make_scenario(42, mismatch), []
     out = aq.run(sc, "aqua", 0.15, 123, log=log)
-    start_step = min(map(min, sc.terrain))
+    min_step = min(map(min, sc.terrain))
     reach = [x for x in aq.CELLS if x not in sc.blocked and
-             aq.astar(aq.START, x, sc.terrain, sc.blocked, start_step) < math.inf]
+             aq.astar(aq.START, x, sc.terrain, sc.blocked, min_step) < math.inf]
 
     def stats(b):
         return (aq.entropy(b) / math.log(2),
@@ -120,8 +120,8 @@ def draw_map(ax, sc, steps, out, size=8):
     stops = [aq.START] + list(groups)
     for a, b in zip(stops, stops[1:]):
         ax.annotate("", (b[1], b[0]), (a[1], a[0]), arrowprops=dict(
-            arrowstyle="-", color="#6D28D9", lw=size / 6, shrinkA=0, shrinkB=0))
-    ax.plot(0, 0, "s", color="#6D28D9", ms=size * .7)
+            arrowstyle="-", color="#0F172A", lw=size / 6, shrinkA=0, shrinkB=0))
+    ax.plot(0, 0, "s", color="#0F172A", ms=size * .7)
     for cell, (nums, seen) in groups.items():
         ax.text(cell[1], cell[0], ",".join(nums), ha="center", va="center", fontsize=size,
                 fontweight="bold", color="white", zorder=5, bbox=dict(
@@ -138,7 +138,7 @@ def run_figure(path, figsize=(7.2, 2.5), size=8, dpi=None):
     for a, i, k, t in ((ax[1], 0, 1, "(b) Belief entropy (bits)"),
                        (ax[2], 1, 100, "(c) P(best cell is wet) (%)")):
         for (_, out, _, tr), colour, ls, mk, name in (
-                (normal, "#6D28D9", "-", "o", "Normal"), (hard, "#BE185D", "--", "s", "Difficult")):
+                (normal, "#0369A1", "-", "o", "Normal"), (hard, "#BE185D", "--", "s", "Difficult")):
             a.plot(range(len(tr)), [k * s[i] for s in tr], color=colour, ls=ls, marker=mk,
                    ms=size * .6, lw=size / 5, mec="white", mew=.6,
                    label=f"{name}: {'wet' if out['success'] else 'dry'} well")
