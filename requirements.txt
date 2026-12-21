@@ -1,0 +1,2 @@
+# The agent and experiments use only the Python 3.9+ standard library.
+matplotlib>=3.7   # only for make_figures.py
